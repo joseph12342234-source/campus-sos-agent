@@ -1,5 +1,8 @@
 # Campus SOS｜國北教大每日生存導航 AI Agent
 
+## 線上立即試玩（Dify 工作流公開版）
+👉 [貼上你的Dify公開網址](https://udify.app/workflow/SiarqemhvKzBVTYz)
+
 專為大學生設計的「今日生存導航」AI Agent。結合 **Dify Workflow**、**台北大安區即時氣象（Open-Meteo API）**、**Google 日曆（`.ics` 解析）** 與**電量連動前端網頁**，協助使用者在 3 秒內看懂當下處境並產出可執行的每日攻略。
 
 ## 功能特色

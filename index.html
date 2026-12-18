@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus SOS｜國北教大每日生存導航</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #18181b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #ec4899;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(79, 70, 229, 0.08), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.08), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #eef2ff;
+      color: var(--primary);
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .btn-settings {
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-settings:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .dot.ok { background: var(--green); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-block {
+      margin-bottom: 20px;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .opt-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fafafa;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .opt-btn:hover {
+      border-color: #c7d2fe;
+      background: #f8faff;
+    }
+    .opt-btn.active {
+      border-color: var(--primary);
+      background: #eef2ff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .opt-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .opt-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .opt-btn.full-width {
+      grid-column: 1 / -1;
+    }
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .range-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .ics-box {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      display: none;
+    }
+    .ics-box.show { display: block; }
+    .ics-box label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease;
+      background: #fff;
+    }
+    .input:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    .battery-bar-wrap {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .battery-bar {
+      height: 100%;
+      width: 50%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      color: #475569;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip:hover, .chip.active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eef2ff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.5);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .output-panel {
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      color: var(--muted);
+    }
+    .empty-icon { font-size: 46px; margin-bottom: 10px; }
+    .mini-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+      text-align: left;
+    }
+    @media (max-width: 640px) {
+      .mini-features { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .mini-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .loading-state {
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .step-list {
+      max-width: 300px;
+      margin: 14px auto 0;
+      text-align: left;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .step-item.active { color: var(--primary); font-weight: 700; }
+    .step-item.done { color: var(--green); }
+
+    .result-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guide-section {
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+    .guide-section:nth-child(2) { border-left-color: #f59e0b; }
+    .guide-section:nth-child(3) { border-left-color: #10b981; }
+    .guide-section:nth-child(4) { border-left-color: #ec4899; }
+    .guide-section:nth-child(5) { border-left-color: #8b5cf6; }
+
+    .guide-section h2, .guide-section h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .guide-section p {
+      margin: 6px 0;
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    .guide-section ul {
+      margin: 6px 0;
+      padding-left: 20px;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .guide-section li.task-li {
+      list-style: none;
+      margin-left: -18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .guide-section input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .guide-section a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .guide-section a:hover { background: #e0e7ff; }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .error-box {
+      padding: 16px;
+      border-radius: 14px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+    }
+    .modal h3 { margin: 0 0 8px; font-size: 18px; }
+    .modal p { margin: 0 0 14px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .helper-steps {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="badge-row">
+          <span class="badge">🎓 國北教大 Campus SOS</span>
+          <span class="badge" style="background:#fdf2f8;color:#db2777;">AI 每日生存導航</span>
+        </div>
+        <h1>今天怎麼活？大學生生存導航</h1>
+        <p class="subtitle">自動讀取日曆與大安區即時天氣，依你的精神電量生成今日攻略</p>
+      </div>
+      <div class="header-actions">
+        <div class="pill" id="weatherPill">🌦️ 大安區氣象載入中...</div>
+        <button class="pill btn-settings" id="openSettingsBtn" type="button">
+          <span class="dot" id="keyDot"></span>
+          <span id="keyLabel">Dify 連線設定</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- 左側控制面板 -->
+      <div class="card">
+        <div class="section-block">
+          <div class="section-title">
+            <span>📅 今日行程來源</span>
+          </div>
+          <div class="option-grid" id="modeGrid">
+            <button type="button" class="opt-btn active" data-value="🔥 劇本二：期末報告死線夜">
+              <span class="opt-main">🔥 期末死線夜</span>
+              <span class="opt-sub">體驗情境：報告＋早八</span>
+            </button>
+            <button type="button" class="opt-btn" data-value="😭 劇本一：早八滿堂地獄日">
+              <span class="opt-main">🌧️ 早八滿堂日</span>
+              <span class="opt-sub">體驗情境：體育＋滿堂</span>
+            </button>
+            <button type="button" class="opt-btn" data-value="😎 劇本三：沒課放假爽爽日">
+              <span class="opt-main">😎 沒課放假日</span>
+              <span class="opt-sub">體驗情境：全天自由</span>
+            </button>
+            <button type="button" class="opt-btn" data-value="📅 連結真實 Google 日曆">
+              <span class="opt-main">📅 我的 Google 日曆</span>
+              <span class="opt-sub">同步真實課表行程</span>
+            </button>
+            <button type="button" class="opt-btn full-width" data-value="__CUSTOM__">
+              <span class="opt-main">✍️ 自己輸入今日行程</span>
+              <span class="opt-sub">直接打字或貼上今天課表／待辦事項</span>
+            </button>
+          </div>
+          <div class="ics-box" id="icsBox">
+            <label for="icsUrl">貼上 Google 日曆的「iCal 私密網址」</label>
+            <input id="icsUrl" class="input" type="url" placeholder="https://calendar.google.com/calendar/ical/.../basic.ics" />
+          </div>
+          <div class="ics-box" id="customScheduleBox">
+            <label for="customScheduleInput">輸入今天有哪些課、開會或死線</label>
+            <textarea id="customScheduleInput" placeholder="例如：&#10;10:10~12:00 教育心理學&#10;14:00~16:00 跟組員討論期末報告&#10;23:59 前要交心得"></textarea>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">
+            <span>🔋 起床體感電量</span>
+            <span id="energyText" style="font-size:12px;color:var(--primary);">50%</span>
+          </div>
+          <div class="battery-bar-wrap">
+            <div class="battery-bar" id="batteryBar"></div>
+          </div>
+          <div class="option-grid" id="energyGrid">
+            <button type="button" class="opt-btn" data-value="🔋 100% 滿血復活" data-pct="100" data-color="#10b981">
+              <span class="opt-main">🔋 100% 滿血</span>
+              <span class="opt-sub">今天可以衝！</span>
+            </button>
+            <button type="button" class="opt-btn active" data-value="⚡ 50% 勉強運作中" data-pct="50" data-color="#4f46e5">
+              <span class="opt-main">⚡ 50% 勉強撐</span>
+              <span class="opt-sub">需要咖啡續命</span>
+            </button>
+            <button type="button" class="opt-btn" data-value="🪫 15% 靈魂快出竅" data-pct="15" data-color="#f59e0b">
+              <span class="opt-main">🪫 15% 快沒電</span>
+              <span class="opt-sub">隨時想躺平</span>
+            </button>
+            <button type="button" class="opt-btn" data-value="🤯 0% 焦慮要炸了" data-pct="8" data-color="#ef4444">
+              <span class="opt-main">🤯 0% 要炸了</span>
+              <span class="opt-sub">急需情緒急救</span>
+            </button>
+            <button type="button" class="opt-btn full-width" data-value="__CUSTOM__">
+              <span class="opt-main">🎚️ 自訂電量百分比與狀態</span>
+              <span class="opt-sub">自由拖動滑桿或自己描述現在有多累</span>
+            </button>
+          </div>
+          <div class="ics-box" id="customEnergyBox">
+            <label for="energySlider">拖動調整電量：<strong id="sliderPctLabel">65%</strong></label>
+            <div class="range-row">
+              <span style="font-size:12px;">0%</span>
+              <input id="energySlider" type="range" min="0" max="100" value="65" />
+              <span style="font-size:12px;">100%</span>
+            </div>
+            <input id="customEnergyInput" class="input" type="text" placeholder="補充電量狀態（選填，例如：昨晚熬夜只睡4小時）" />
+          </div>
+        </div>
+
+        <div class="section-block">
+          <div class="section-title">
+            <span>💭 今天的心情或煩惱（選填）</span>
+          </div>
+          <textarea id="moodNote" placeholder="例如：剛報告完好累、外面下雨不想出門..."></textarea>
+          <div class="chips" id="moodChips"></div>
+        </div>
+
+        <button class="btn-primary" id="runBtn" type="button">✨ 產生今日生存攻略</button>
+      </div>
+
+      <!-- 右側輸出面板 -->
+      <div class="card output-panel" id="outputPanel">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">🧭</div>
+          <h2 style="margin:0 0 8px;color:var(--text);font-size:20px;">準備好診斷你今天的生活處境</h2>
+          <p style="margin:0;font-size:14px;">選好左邊的行程來源與體感電量，Agent 會綜合天氣、課表與心情為你規劃。</p>
+          <div class="mini-features">
+            <div class="mini-card">
+              <strong>📅 讀懂今日課表</strong>
+              自動抓出空堂時間、早八與期末報告死線。
+            </div>
+            <div class="mini-card">
+              <strong>🌦️ 結合大安區氣象</strong>
+              依溫度與降雨機率提醒帶傘與熱飲補給。
+            </div>
+            <div class="mini-card">
+              <strong>🎵 BGM ＋ 行動連結</strong>
+              附上可一鍵聽歌與寫入日曆的休息提醒。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dify 設定視窗 -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <h3>⚙️ 連接你的 Dify AI 大腦</h3>
+      <p>金鑰只會安全存在這台電腦的 <code>config.json</code> 中，不會外流。</p>
+      <div class="helper-steps">
+        <strong>如何取得 Dify API 金鑰？</strong><br />
+        1. 回到 Dify 工作流畫布左側選單 → 點 <strong>「訪問 API」</strong><br />
+        2. 點右上角 <strong>「API 金鑰」</strong> → 建立並複製（<code>app-...</code> 開頭）<br />
+        3. 貼到下方儲存即可！
+      </div>
+      <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Dify API 金鑰</label>
+      <input id="apiKeyInput" class="input" type="password" placeholder="app-xxxxxxxxxxxxxxxxxxxx" />
+      <label style="display:block;font-size:13px;font-weight:700;margin:12px 0 6px;">API 網址（Dify 雲端版保持預設即可）</label>
+      <input id="apiBaseInput" class="input" type="text" value="https://api.dify.ai/v1" />
+      <div id="settingsError" style="display:none;margin-top:10px;padding:10px;border-radius:10px;background:#fef2f2;color:#991b1b;font-size:12.5px;"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeSettingsBtn">取消</button>
+        <button type="button" class="btn-primary" id="saveSettingsBtn" style="width:auto;padding:10px 18px;">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let selectedMode = "🔥 劇本二：期末報告死線夜";
+    let selectedEnergy = "⚡ 50% 勉強運作中";
+    let lastRawMarkdown = "";
+    let hasApiKey = false;
+
+    const modeGrid = document.getElementById("modeGrid");
+    const energyGrid = document.getElementById("energyGrid");
+    const icsBox = document.getElementById("icsBox");
+    const icsUrl = document.getElementById("icsUrl");
+    const customScheduleBox = document.getElementById("customScheduleBox");
+    const customScheduleInput = document.getElementById("customScheduleInput");
+    const customEnergyBox = document.getElementById("customEnergyBox");
+    const energySlider = document.getElementById("energySlider");
+    const sliderPctLabel = document.getElementById("sliderPctLabel");
+    const customEnergyInput = document.getElementById("customEnergyInput");
+    const moodNote = document.getElementById("moodNote");
+    const batteryBar = document.getElementById("batteryBar");
+    const energyText = document.getElementById("energyText");
+    const outputPanel = document.getElementById("outputPanel");
+    const runBtn = document.getElementById("runBtn");
+    const settingsModal = document.getElementById("settingsModal");
+
+    const moodChips = document.getElementById("moodChips");
+
+    const moodPresetsByTier = {
+      high: [
+        { label: "🚀 今天超有幹勁", text: "今天精神很好，想趁現在一口氣把事情衝完！" },
+        { label: "☕ 想去咖啡廳衝進度", text: "想找一間安靜咖啡廳高效趕工！" },
+        { label: "🎉 剛考完/報告完超爽", text: "剛解決一件大事，現在心情超放鬆！" },
+        { label: "🍜 晚上想跟朋友聚餐", text: "晚上想跟朋友好好吃頓飯慶祝一下！" }
+      ],
+      mid: [
+        { label: "☕ 需要咖啡續命", text: "電量剩一半，急需一杯冰美式或熱拿鐵續命！" },
+        { label: "😮‍💨 剛報告完有點累", text: "剛忙完一件事有點累，但還能撐著把剩下的做完。" },
+        { label: "📚 只想做完最急的事", text: "今天不想太拼，幫我把最急的事項處理掉就好。" },
+        { label: "🌧️ 懶得走太遠吃飯", text: "有點懶得走遠，希望在學校附近快速解決三餐。" }
+      ],
+      low: [
+        { label: "😴 好想睡覺早八好苦", text: "睡眠嚴重不足，好想趕快找地方補眠..." },
+        { label: "🛌 只想撐完回宿舍躺平", text: "今天只想用最低耗電模式撐完課程回宿舍躺平！" },
+        { label: "🧋 需要手搖飲安慰", text: "快沒電了，急需高糖手搖飲或甜點療癒自己。" },
+        { label: "🐢 給我最省力方案", text: "腦袋有點當機，請給我最省力、不用動腦的安排。" }
+      ],
+      critical: [
+        { label: "🫠 組員不回訊息好焦慮", text: "死線快到了組員還不回訊息，整個人超焦慮！" },
+        { label: "😭 事情做不完快炸了", text: "事情多到不知道從哪裡開始，心情快崩潰了..." },
+        { label: "🫂 需要一句情緒急救", text: "現在壓力好大好需要安慰，先讓我喘口氣！" },
+        { label: "🆘 幫我決定先放生哪件", text: "真的做不完了，幫我判斷今天哪件事可以先放生！" }
+      ]
+    };
+
+    function updateMoodChips(pct) {
+      const n = Number(pct);
+      let list = moodPresetsByTier.mid;
+      if (n >= 75) list = moodPresetsByTier.high;
+      else if (n >= 40) list = moodPresetsByTier.mid;
+      else if (n >= 16) list = moodPresetsByTier.low;
+      else list = moodPresetsByTier.critical;
+
+      moodChips.innerHTML = list.map((item) =>
+        `<button type="button" class="chip" data-text="${escapeHtml(item.text)}">${item.label}</button>`
+      ).join("");
+    }
+
+    function updateBatteryVisual(pct) {
+      const n = Number(pct);
+      let color = "#10b981";
+      if (n <= 15) color = "#ef4444";
+      else if (n <= 35) color = "#f59e0b";
+      else if (n <= 70) color = "#4f46e5";
+      batteryBar.style.width = Math.max(n, 6) + "%";
+      batteryBar.style.background = color;
+      energyText.textContent = n + "%";
+      energyText.style.color = color;
+      updateMoodChips(n);
+    }
+
+    // 選擇行程來源
+    modeGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn) return;
+      modeGrid.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedMode = btn.dataset.value;
+      icsBox.classList.toggle("show", selectedMode === "📅 連結真實 Google 日曆");
+      customScheduleBox.classList.toggle("show", selectedMode === "__CUSTOM__");
+    });
+
+    // 選擇電量
+    energyGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".opt-btn");
+      if (!btn) return;
+      energyGrid.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedEnergy = btn.dataset.value;
+      const isCustom = selectedEnergy === "__CUSTOM__";
+      customEnergyBox.classList.toggle("show", isCustom);
+      if (isCustom) {
+        updateBatteryVisual(energySlider.value);
+      } else {
+        const pct = btn.dataset.pct || "50";
+        const color = btn.dataset.color || "#4f46e5";
+        batteryBar.style.width = pct + "%";
+        batteryBar.style.background = color;
+        energyText.textContent = pct === "8" ? "0% (焦慮)" : pct + "%";
+        energyText.style.color = color;
+        updateMoodChips(pct);
+      }
+    });
+
+    energySlider.addEventListener("input", () => {
+      sliderPctLabel.textContent = energySlider.value + "%";
+      if (selectedEnergy === "__CUSTOM__") {
+        updateBatteryVisual(energySlider.value);
+      }
+    });
+
+    // 心情快速標籤（事件委派，支援動態切換）
+    moodChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      moodChips.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      moodNote.value = chip.dataset.text;
+    });
+
+    updateMoodChips(50);
+
+    // 載入即時天氣
+    async function loadWeather() {
+      const pill = document.getElementById("weatherPill");
+      try {
+        const res = await fetch("/api/weather");
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const temp = data?.current?.temperature_2m ?? "--";
+        const rain = data?.daily?.precipitation_probability_max?.[0] ?? "--";
+        const code = data?.current?.weather_code ?? 0;
+        let icon = "⛅";
+        if ([0, 1].includes(code)) icon = "☀️";
+        else if ([51,53,55,61,63,65,80,81,82,95,96,99].includes(code)) icon = "🌧️";
+        pill.textContent = `${icon} 大安區 ${temp}°C · 降雨 ${rain}%`;
+      } catch {
+        pill.textContent = "📍 台北大安區（國北教大）";
+      }
+    }
+
+    // 檢查連線設定
+    async function loadConfig() {
+      if (window.location.protocol === "file:") {
+        document.getElementById("keyLabel").textContent = "⚠️ 請改用 start.bat 開啟";
+        return;
+      }
+      try {
+        const res = await fetch("/api/config");
+        const cfg = await res.json();
+        hasApiKey = !!cfg.hasKey;
+        document.getElementById("keyDot").classList.toggle("ok", hasApiKey);
+        document.getElementById("keyLabel").textContent = hasApiKey
+          ? `已連線 Dify (${cfg.maskedKey})`
+          : "點此設定 Dify 金鑰";
+        if (cfg.apiBase) document.getElementById("apiBaseInput").value = cfg.apiBase;
+      } catch {}
+    }
+
+    document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      document.getElementById("settingsError").style.display = "none";
+      settingsModal.classList.add("show");
+    });
+    document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+      settingsModal.classList.remove("show");
+    });
+    document.getElementById("saveSettingsBtn").addEventListener("click", async () => {
+      const errEl = document.getElementById("settingsError");
+      errEl.style.display = "none";
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+      const apiBase = document.getElementById("apiBaseInput").value.trim() || "https://api.dify.ai/v1";
+
+      if (window.location.protocol === "file:") {
+        errEl.innerHTML = "⚠️ 你目前是直接點開 <code>index.html</code>（file://），瀏覽器無法儲存金鑰！請改雙擊資料夾裡的 <strong>start.bat</strong>（或 <strong>一鍵啟動.bat</strong>）從 <code>http://localhost:8787</code> 開啟。";
+        errEl.style.display = "block";
+        return;
+      }
+      if (!apiKey) {
+        errEl.textContent = "請先貼上你的 Dify API 金鑰（app- 開頭）再按儲存喔！";
+        errEl.style.display = "block";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ apiKey, apiBase })
+        });
+        const result = await res.json();
+        if (!res.ok || !result.ok) {
+          throw new Error(result.error || "儲存失敗");
+        }
+        settingsModal.classList.remove("show");
+        await loadConfig();
+      } catch (err) {
+        errEl.textContent = "儲存失敗：" + err.message + "（請確認黑色啟動視窗沒有被關掉）";
+        errEl.style.display = "block";
+      }
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatInline(text) {
+      let s = escapeHtml(text);
+      // Markdown 連結 [文字](網址)
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+      // 粗體 **文字**
+      s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      return s;
+    }
+
+    function renderMarkdownCards(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const sections = [];
+      let current = { title: "", lines: [] };
+
+      for (const line of lines) {
+        if (/^#{2,3}\s+/.test(line)) {
+          if (current.title || current.lines.length) sections.push(current);
+          current = { title: line.replace(/^#{2,3}\s+/, ""), lines: [] };
+        } else {
+          current.lines.push(line);
+        }
+      }
+      if (current.title || current.lines.length) sections.push(current);
+
+      return sections.map((sec) => {
+        let html = sec.title ? `<h3>${formatInline(sec.title)}</h3>` : "";
+        let inList = false;
+        for (const raw of sec.lines) {
+          const line = raw.trim();
+          if (!line) {
+            if (inList) { html += "</ul>"; inList = false; }
+            continue;
+          }
+          if (/^[-*]\s+\[\s?\]\s+/.test(line)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            const content = line.replace(/^[-*]\s+\[\s?\]\s+/, "");
+            html += `<li class="task-li"><input type="checkbox" /><span>${formatInline(content)}</span></li>`;
+          } else if (/^[-*]\s+/.test(line)) {
+            if (!inList) { html += "<ul>"; inList = true; }
+            const content = line.replace(/^[-*]\s+/, "");
+            html += `<li>${formatInline(content)}</li>`;
+          } else {
+            if (inList) { html += "</ul>"; inList = false; }
+            html += `<p>${formatInline(line)}</p>`;
+          }
+        }
+        if (inList) html += "</ul>";
+        return `<div class="guide-section">${html}</div>`;
+      }).join("");
+    }
+
+    function showLoading() {
+      outputPanel.innerHTML = `
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <h3 style="margin:0 0 6px;">AI 室友正在幫你排今日攻略...</h3>
+          <p style="margin:0;color:var(--muted);font-size:13px;">正在串接 Dify 工作流與即時氣象</p>
+          <div class="step-list">
+            <div class="step-item done">✓ 讀取台北大安區氣象</div>
+            <div class="step-item active" id="step2">⏳ 同步你的行程與電量...</div>
+            <div class="step-item" id="step3">○ 生成個人化生存攻略卡片</div>
+          </div>
+        </div>
+      `;
+      setTimeout(() => {
+        const s2 = document.getElementById("step2");
+        const s3 = document.getElementById("step3");
+        if (s2) { s2.className = "step-item done"; s2.textContent = "✓ 同步你的行程與電量"; }
+        if (s3) { s3.className = "step-item active"; s3.textContent = "⏳ 生成個人化生存攻略卡片..."; }
+      }, 1100);
+    }
+
+    runBtn.addEventListener("click", async () => {
+      if (!hasApiKey) {
+        settingsModal.classList.add("show");
+        return;
+      }
+      if (selectedMode === "📅 連結真實 Google 日曆" && !icsUrl.value.trim()) {
+        alert("你選了「我的 Google 日曆」，請貼上 iCal 網址，或改點左邊的其他選項喔！");
+        icsUrl.focus();
+        return;
+      }
+
+      let modeToSend = selectedMode;
+      if (selectedMode === "__CUSTOM__") {
+        const customText = customScheduleInput.value.trim();
+        if (!customText) {
+          alert("請先在「自己輸入今日行程」框框裡填寫今天的課表或待辦事項喔！");
+          customScheduleInput.focus();
+          return;
+        }
+        modeToSend = customText;
+      }
+
+      let energyToSend = selectedEnergy;
+      if (selectedEnergy === "__CUSTOM__") {
+        const extra = customEnergyInput.value.trim();
+        energyToSend = extra ? `${energySlider.value}%（${extra}）` : `${energySlider.value}%`;
+      }
+
+      runBtn.disabled = true;
+      showLoading();
+
+      try {
+        const res = await fetch("/api/run", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            mode: modeToSend,
+            ics_url: icsUrl.value.trim(),
+            energy: energyToSend,
+            mood_note: moodNote.value.trim()
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || data?.data?.status === "failed" || data?.error || data?.code) {
+          const msg = data?.data?.error || data?.message || data?.error || JSON.stringify(data);
+          outputPanel.innerHTML = `
+            <div class="error-box">
+              <strong>哎呀，執行時遇到狀況：</strong><br />
+              ${escapeHtml(String(msg))}<br /><br />
+              <span style="font-size:12.5px;color:#7f1d1d;">
+                💡 常見解法：如果是 <code>high demand</code> 請在 Dify 換一顆不塞車的模型並發佈更新；如果是金鑰或選項錯誤，請點右上角「Dify 連線設定」確認。
+              </span>
+            </div>
+          `;
+          return;
+        }
+
+        const outputs = data?.data?.outputs || {};
+        const mdText = outputs.result || outputs.text || outputs.output || Object.values(outputs).find((v) => typeof v === "string") || "未收到輸出內容，請確認 Dify 結束/輸出節點設定。";
+        lastRawMarkdown = mdText;
+
+        outputPanel.innerHTML = `
+          <div class="result-cards">${renderMarkdownCards(mdText)}</div>
+          <div class="action-bar">
+            <button type="button" class="btn-secondary" id="copyBtn">📋 複製今日攻略</button>
+            <a class="btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%E5%BC%B7%E5%88%B6%E5%9B%9E%E8%A1%80%E4%BC%91%E6%81%AF30%E5%88%86%E9%90%98" target="_blank" rel="noopener noreferrer">📅 加「強制休息 30 分鐘」到日曆</a>
+          </div>
+        `;
+
+        document.getElementById("copyBtn").addEventListener("click", async () => {
+          await navigator.clipboard.writeText(lastRawMarkdown);
+          document.getElementById("copyBtn").textContent = "✅ 已複製！";
+          setTimeout(() => {
+            const b = document.getElementById("copyBtn");
+            if (b) b.textContent = "📋 複製今日攻略";
+          }, 1800);
+        });
+      } catch (err) {
+        outputPanel.innerHTML = `<div class="error-box">無法連線到本地伺服器：${escapeHtml(err.message)}</div>`;
+      } finally {
+        runBtn.disabled = false;
+      }
+    });
+
+    loadWeather();
+    loadConfig();
+  </script>
+</body>
+</html>

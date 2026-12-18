@@ -1,8 +1,5 @@
 # Campus SOS｜國北教大每日生存導航 AI Agent
 
-## 線上立即試玩（Dify 工作流公開版）
-👉 [貼上你的Dify公開網址](https://udify.app/workflow/SiarqemhvKzBVTYz)
-
 專為大學生設計的「今日生存導航」AI Agent。結合 **Dify Workflow**、**台北大安區即時氣象（Open-Meteo API）**、**Google 日曆（`.ics` 解析）** 與**電量連動前端網頁**，協助使用者在 3 秒內看懂當下處境並產出可執行的每日攻略。
 
 ## 功能特色
@@ -13,10 +10,9 @@
 
 ## 專案檔案說明
 - `index.html`：前端卡片式互動儀表板
-- `server.ps1`：Windows 本地輕量代理伺服器（安全轉發 Dify Workflow API 與氣象 API）
-- `start.bat` / `一鍵啟動.bat`：一鍵啟動本地網頁伺服器
+- `api/`：Vercel Serverless Functions（`config.js`、`weather.js`、`run.js`），用於雲端安全轉發 Dify API 與氣象 API
+- `server.ps1`、`start.bat`、`一鍵啟動.bat`：Windows 本機離線展示用的輕量代理伺服器
 
-## 本機啟動方式（Windows）
-1. 雙擊 `start.bat`（或 `一鍵啟動.bat`），瀏覽器會自動開啟 `http://localhost:8787`。
-2. 點擊網頁右上角「點此設定 Dify 金鑰」，貼上由 Dify Workflow「存取點」取得之 `app-...` API 金鑰（僅儲存在本機 `config.json`，不會上傳至 GitHub）。
-3. 選擇今日行程來源、體感電量與心情，點擊「產生今日生存攻略」即可使用。
+## 雲端部署方式（Vercel）
+1. 匯入此 GitHub Repository 至 Vercel。
+2. 於 **Environment Variables** 新增 `DIFY_API_KEY`（填入 Dify Workflow `app-...` 金鑰），即可直接部署為公開網站。

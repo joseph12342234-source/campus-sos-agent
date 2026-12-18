@@ -642,6 +642,7 @@
     let selectedEnergy = "⚡ 50% 勉強運作中";
     let lastRawMarkdown = "";
     let hasApiKey = false;
+    let isCloudMode = false;
 
     const modeGrid = document.getElementById("modeGrid");
     const energyGrid = document.getElementById("energyGrid");
@@ -795,15 +796,26 @@
         const res = await fetch("/api/config");
         const cfg = await res.json();
         hasApiKey = !!cfg.hasKey;
+        isCloudMode = !!cfg.isCloud;
         document.getElementById("keyDot").classList.toggle("ok", hasApiKey);
-        document.getElementById("keyLabel").textContent = hasApiKey
-          ? `已連線 Dify (${cfg.maskedKey})`
-          : "點此設定 Dify 金鑰";
+        if (isCloudMode) {
+          document.getElementById("keyLabel").textContent = hasApiKey
+            ? "AI 雲端服務已就緒"
+            : "尚未設定雲端金鑰";
+        } else {
+          document.getElementById("keyLabel").textContent = hasApiKey
+            ? `已連線 Dify (${cfg.maskedKey})`
+            : "點此設定 Dify 金鑰";
+        }
         if (cfg.apiBase) document.getElementById("apiBaseInput").value = cfg.apiBase;
       } catch {}
     }
 
     document.getElementById("openSettingsBtn").addEventListener("click", () => {
+      if (isCloudMode && hasApiKey) {
+        alert("此公開網站已透過雲端環境變數安全連線至 Dify AI，可直接使用左方功能測試！");
+        return;
+      }
       document.getElementById("settingsError").style.display = "none";
       settingsModal.classList.add("show");
     });
